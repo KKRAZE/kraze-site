@@ -8,7 +8,7 @@
     <meta property="og:title" content="KRAZE | Build Smarter. Work Simpler.">
     <meta property="og:description" content="KRAZE builds practical digital, automation, social media, delivery, and AI solutions for modern businesses.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="assets/kraze-logo.png">
+    <meta property="og:image" content="assets/kraze-banner.png">
 
     <title>KRAZE | Build Smarter. Work Simpler.</title>
 
@@ -17,10 +17,24 @@
 
 <body>
 
-<!-- Page transition curtain -->
-<div class="curtain" aria-hidden="true"></div>
+<!-- =========================
+     INTRO (banner, counter, split exit)
+========================= -->
 
-<!-- Custom cursor (desktop only, enabled by JS) -->
+<div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-half intro-top"></div>
+    <div class="intro-half intro-bottom"></div>
+
+    <div class="intro-center">
+        <div class="intro-grid"></div>
+        <img class="intro-banner" src="assets/kraze-banner.png" alt="">
+        <div class="intro-meta">
+            <div class="intro-bar"><span></span></div>
+            <div class="intro-count">000</div>
+        </div>
+    </div>
+</div>
+
 <div class="cursor-ring" aria-hidden="true"></div>
 <div class="cursor-dot" aria-hidden="true"></div>
 
@@ -39,35 +53,41 @@
         </a>
 
         <nav class="nav-links" aria-label="Primary">
-            <a href="#services" data-nav>Services</a>
-            <a href="#process" data-nav>How It Works</a>
-            <a href="#about" data-nav>About</a>
-            <a href="#contact" data-nav>Contact</a>
+            <a href="#services">Services</a>
+            <a href="#process">How It Works</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
         </nav>
 
-        <a href="#contact" class="nav-cta magnetic" data-nav>
-            Tell Us What You Need
-            <span aria-hidden="true">↗</span>
-        </a>
+        <div class="nav-right">
+            <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+                <span class="theme-icon" aria-hidden="true"></span>
+            </button>
 
-        <button
-            class="menu-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="mobile-menu"
-            aria-label="Open menu"
-        >
-            <span></span>
-            <span></span>
-        </button>
+            <a href="#contact" class="nav-cta magnetic">
+                Tell Us What You Need
+                <span aria-hidden="true">↗</span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+                aria-label="Open menu"
+            >
+                <span></span>
+                <span></span>
+            </button>
+        </div>
 
     </div>
 
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
-        <a href="#services" data-nav>Services</a>
-        <a href="#process" data-nav>How It Works</a>
-        <a href="#about" data-nav>About</a>
-        <a href="#contact" data-nav>Contact</a>
+        <a href="#services">Services</a>
+        <a href="#process">How It Works</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
     </nav>
 </header>
 
@@ -103,13 +123,13 @@
                 </span>
             </h1>
 
-            <p class="hero-description intro-fade" style="--d: 0.9s">
+            <p class="hero-description intro-fade" style="--d: 0.3s">
                 KRAZE builds practical digital, automation,
                 social media, delivery, and AI solutions
                 that make businesses easier to run.
             </p>
 
-            <div class="hero-actions intro-fade" style="--d: 1.1s">
+            <div class="hero-actions intro-fade" style="--d: 0.5s">
 
                 <a href="#contact" class="button button-dark magnetic">
                     Tell Us What You Need
@@ -197,10 +217,10 @@
 
 
 <!-- =========================
-     INTRO
+     INTRO LINE
 ========================= -->
 
-<section class="intro">
+<section class="intro-line-section">
 
     <div class="intro-number">01</div>
 
@@ -209,7 +229,7 @@
         We build it that way.
     </p>
 
-    <div class="intro-line" aria-hidden="true"></div>
+    <div class="intro-rule" aria-hidden="true"></div>
 
 </section>
 
@@ -404,7 +424,7 @@
 
 
 <!-- =========================
-     ABOUT (with code-drawn loop scene)
+     ABOUT
 ========================= -->
 
 <section id="about" class="section about-section">
@@ -416,7 +436,6 @@
         <div class="about-circle about-circle-1"></div>
         <div class="about-circle about-circle-2"></div>
 
-        <!-- Looping scene: scattered boxes get wired into order -->
         <div class="loop-scene">
             <span class="node n1"></span>
             <span class="node n2"></span>
@@ -545,7 +564,65 @@ document.addEventListener("DOMContentLoaded", () => {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 
-    /* SPLIT TEXT INTO WORDS (for the reveal) */
+    /* ---------- INTRO ---------- */
+
+    const intro = document.getElementById("intro");
+    const countEl = intro.querySelector(".intro-count");
+    const barEl = intro.querySelector(".intro-bar span");
+    let introFinished = false;
+    let introTimers = [];
+    let countRaf = null;
+
+    const lockScroll = (on) => {
+        root.classList.toggle("intro-active", on);
+    };
+
+    const finishIntro = () => {
+        if (introFinished) return;
+        introFinished = true;
+        introTimers.forEach(clearTimeout);
+        if (countRaf) cancelAnimationFrame(countRaf);
+        intro.classList.add("exit");
+        root.classList.add("intro-done");
+        lockScroll(false);
+        setTimeout(() => intro.remove(), 1400);
+    };
+
+    const runIntro = () => {
+        lockScroll(true);
+
+        const duration = 1800;
+        const start = performance.now();
+
+        const tick = (now) => {
+            const t = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - t, 3);
+            const value = Math.round(eased * 100);
+            countEl.textContent = String(value).padStart(3, "0");
+            barEl.style.transform = `scaleX(${eased})`;
+            if (t < 1 && !introFinished) {
+                countRaf = requestAnimationFrame(tick);
+            }
+        };
+        countRaf = requestAnimationFrame(tick);
+
+        introTimers.push(setTimeout(() => intro.classList.add("hold"), 1900));
+        introTimers.push(setTimeout(finishIntro, 2300));
+        introTimers.push(setTimeout(finishIntro, 9000)); // safety net
+    };
+
+    if (reduceMotion) {
+        intro.remove();
+        root.classList.add("intro-done");
+    } else {
+        runIntro();
+        const skip = () => finishIntro();
+        intro.addEventListener("click", skip);
+        document.addEventListener("keydown", skip, { once: true });
+    }
+
+
+    /* ---------- SPLIT TEXT ---------- */
 
     document.querySelectorAll(".split-text").forEach((el) => {
         let index = 0;
@@ -579,11 +656,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    /* SCROLL REVEAL */
-
-    const revealTargets = document.querySelectorAll(
-        ".reveal-up, .split-text, .intro, .stats, .cta-section, .timeline, .about-mark, .intro-fade"
-    );
+    /* ---------- SCROLL REVEAL ---------- */
 
     const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -594,23 +667,20 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }, { threshold: 0.15 });
 
-    revealTargets.forEach((el) => io.observe(el));
+    document.querySelectorAll(
+        ".reveal-up, .split-text, .intro-line-section, .stats, .cta-section, .timeline, .about-mark"
+    ).forEach((el) => io.observe(el));
 
 
-    /* ANIMATED COUNTERS */
-
-    const counters = document.querySelectorAll("[data-count]");
+    /* ---------- COUNTERS ---------- */
 
     const countUp = (el) => {
         const target = Number(el.dataset.count);
         const suffix = el.dataset.suffix || "";
-        const duration = 1600;
         const start = performance.now();
-
         const tick = (now) => {
-            const t = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - t, 4);
-            el.textContent = Math.round(target * eased) + suffix;
+            const t = Math.min((now - start) / 1600, 1);
+            el.textContent = Math.round(target * (1 - Math.pow(1 - t, 4))) + suffix;
             if (t < 1) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
@@ -625,17 +695,18 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }, { threshold: 0.6 });
 
-    counters.forEach((el) => {
-        el.textContent = "0" + (el.dataset.suffix || "");
+    document.querySelectorAll("[data-count]").forEach((el) => {
+        const suffix = el.dataset.suffix || "";
         if (reduceMotion) {
-            el.textContent = el.dataset.count + (el.dataset.suffix || "");
+            el.textContent = el.dataset.count + suffix;
         } else {
+            el.textContent = "0" + suffix;
             countObserver.observe(el);
         }
     });
 
 
-    /* NAVBAR SCROLL */
+    /* ---------- NAVBAR ---------- */
 
     const navbar = document.querySelector(".navbar");
 
@@ -644,10 +715,30 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
 
 
-    /* MOBILE MENU */
+    /* ---------- THEME TOGGLE ---------- */
+
+    const themeBtn = document.querySelector(".theme-toggle");
+
+    const applyTheme = (dark) => {
+        root.dataset.theme = dark ? "dark" : "light";
+        themeBtn.setAttribute("aria-pressed", String(dark));
+        themeBtn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    };
+
+    let savedDark = false;
+    try { savedDark = localStorage.getItem("kraze-theme") === "dark"; } catch (e) {}
+    applyTheme(savedDark);
+
+    themeBtn.addEventListener("click", () => {
+        const dark = root.dataset.theme !== "dark";
+        applyTheme(dark);
+        try { localStorage.setItem("kraze-theme", dark ? "dark" : "light"); } catch (e) {}
+    });
+
+
+    /* ---------- MOBILE MENU ---------- */
 
     const toggle = document.querySelector(".menu-toggle");
-    const mobileMenu = document.getElementById("mobile-menu");
 
     const setMenu = (open) => {
         navbar.classList.toggle("menu-open", open);
@@ -655,39 +746,12 @@ document.addEventListener("DOMContentLoaded", () => {
         toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     };
 
-    toggle.addEventListener("click", () => {
-        setMenu(!navbar.classList.contains("menu-open"));
-    });
-
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") setMenu(false);
-    });
+    toggle.addEventListener("click", () => setMenu(!navbar.classList.contains("menu-open")));
+    document.querySelectorAll("#mobile-menu a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
 
-    /* PAGE TRANSITION CURTAIN ON NAV */
-
-    const curtain = document.querySelector(".curtain");
-
-    document.querySelectorAll("a[data-nav]").forEach((link) => {
-        link.addEventListener("click", (e) => {
-            const id = link.getAttribute("href");
-            const target = document.querySelector(id);
-            if (!target || reduceMotion) return;
-
-            e.preventDefault();
-            setMenu(false);
-            curtain.classList.add("active");
-
-            setTimeout(() => {
-                target.scrollIntoView({ behavior: "instant" });
-                history.pushState(null, "", id);
-                setTimeout(() => curtain.classList.remove("active"), 60);
-            }, 420);
-        });
-    });
-
-
-    /* CUSTOM CURSOR (desktop only) */
+    /* ---------- CURSOR, MAGNETIC, TILT (desktop only) ---------- */
 
     if (finePointer && !reduceMotion) {
         document.body.classList.add("custom-cursor");
@@ -715,12 +779,7 @@ document.addEventListener("DOMContentLoaded", () => {
             el.addEventListener("mouseenter", () => ring.classList.add("hover"));
             el.addEventListener("mouseleave", () => ring.classList.remove("hover"));
         });
-    }
 
-
-    /* MAGNETIC BUTTONS */
-
-    if (finePointer && !reduceMotion) {
         document.querySelectorAll(".magnetic").forEach((btn) => {
             btn.addEventListener("mousemove", (e) => {
                 const r = btn.getBoundingClientRect();
@@ -728,56 +787,34 @@ document.addEventListener("DOMContentLoaded", () => {
                 const y = e.clientY - (r.top + r.height / 2);
                 btn.style.transform = `translate(${x * 0.2}px, ${y * 0.3}px)`;
             });
-            btn.addEventListener("mouseleave", () => {
-                btn.style.transform = "";
-            });
+            btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
         });
-    }
 
-
-    /* HERO PARALLAX */
-
-    const heroArt = document.querySelector(".hero-art");
-
-    if (heroArt && finePointer && !reduceMotion) {
+        const heroArt = document.querySelector(".hero-art");
         window.addEventListener("mousemove", (e) => {
             const x = (e.clientX / window.innerWidth - 0.5) * 2;
             const y = (e.clientY / window.innerHeight - 0.5) * 2;
             heroArt.style.transform = `perspective(1000px) rotateY(${x * 3}deg) rotateX(${y * -3}deg)`;
         }, { passive: true });
+        heroArt.addEventListener("mouseleave", () => { heroArt.style.transform = ""; });
 
-        heroArt.addEventListener("mouseleave", () => {
-            heroArt.style.transform = "";
-        });
-    }
-
-
-    /* CARD GLOW + TILT */
-
-    if (finePointer && !reduceMotion) {
         document.querySelectorAll(".service-card").forEach((card) => {
             const glow = card.querySelector(".glow");
-
             card.addEventListener("mousemove", (e) => {
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left;
                 const y = e.clientY - rect.top;
-
                 glow.style.transform = `translate(${x - 150}px, ${y - 150}px)`;
-
                 const rotateY = ((x / rect.width) - 0.5) * 4;
                 const rotateX = ((y / rect.height) - 0.5) * -4;
                 card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
             });
-
-            card.addEventListener("mouseleave", () => {
-                card.style.transform = "";
-            });
+            card.addEventListener("mouseleave", () => { card.style.transform = ""; });
         });
     }
 
 
-    /* TIMELINE FILL ON SCROLL */
+    /* ---------- TIMELINE FILL ---------- */
 
     const timeline = document.querySelector(".timeline");
     const fill = document.querySelector(".timeline-fill");
@@ -785,8 +822,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (timeline && fill && !reduceMotion) {
         const updateFill = () => {
             const rect = timeline.getBoundingClientRect();
-            const vh = window.innerHeight;
-            const progress = Math.min(Math.max((vh * 0.6 - rect.top) / rect.height, 0), 1);
+            const progress = Math.min(Math.max((window.innerHeight * 0.6 - rect.top) / rect.height, 0), 1);
             fill.style.transform = `scaleY(${progress})`;
         };
         window.addEventListener("scroll", updateFill, { passive: true });
