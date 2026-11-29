@@ -607,7 +607,7 @@ document.addEventListener("DOMContentLoaded", () => {
         countRaf = requestAnimationFrame(tick);
 
         introTimers.push(setTimeout(() => intro.classList.add("hold"), 1900));
-        introTimers.push(setTimeout(finishIntro, 2300));
+        introTimers.push(setTimeout(finishIntro, 6000));
         introTimers.push(setTimeout(finishIntro, 9000)); // safety net
     };
 
