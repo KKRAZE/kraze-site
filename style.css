@@ -125,18 +125,13 @@ button {
 
 
 /* =========================================
-   INTRO
-   Dark overlay. The banner fades in with a
-   grid behind it, a counter runs 000 to 100,
-   then the overlay splits open and the hero
-   starts. Removed from the DOM afterwards.
+   INTRO OVERLAY
 ========================================= */
 
 .intro {
     position: fixed;
     inset: 0;
     z-index: 600;
-    pointer-events: auto;
 }
 
 .intro-half {
@@ -190,7 +185,6 @@ button {
     height: auto;
     opacity: 0;
     transform: scale(0.94);
-    filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.06));
     animation: bannerIn 1.2s var(--ease) 0.3s forwards;
 }
 
@@ -236,7 +230,6 @@ button {
     text-align: right;
 }
 
-/* Split exit */
 .intro.exit .intro-top {
     transform: translateY(-100%);
 }
@@ -311,7 +304,6 @@ body.custom-cursor .cursor-ring.hover {
     transform: none;
 }
 
-/* Hero: hidden until the intro finishes, then animates in */
 .js .intro-fade {
     opacity: 0;
     transform: translateY(24px);
@@ -339,7 +331,6 @@ body.custom-cursor .cursor-ring.hover {
     to { transform: translateY(0); }
 }
 
-/* Words slide up from a mask */
 .mask {
     display: inline-block;
     overflow: hidden;
@@ -1732,8 +1723,6 @@ body.custom-cursor .cursor-ring.hover {
 
 /* =========================================
    REDUCED MOTION
-   Intro is removed by JS, and every
-   scroll and hero animation shows at once.
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1759,7 +1748,6 @@ body.custom-cursor .cursor-ring.hover {
         transform: scaleY(1);
     }
 
-    /* Keep the marquee moving, since it is decorative */
     .marquee-track {
         animation-duration: 28s !important;
         animation-iteration-count: infinite !important;
