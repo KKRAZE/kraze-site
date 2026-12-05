@@ -1766,3 +1766,49 @@ body.custom-cursor .cursor-ring.hover {
     outline: 2px solid #fff;
     outline-offset: 4px;
 }
+
+/* Why You Need Us page */
+.why-page { padding-top: 76px; }
+.why-hero { min-height: min(760px, calc(100vh - 76px)); padding: clamp(90px, 13vw, 170px) max(24px, calc((100vw - 1184px) / 2)) 54px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; position: relative; overflow: hidden; background: var(--bg-alt); }
+.why-hero::after { content: "K"; position: absolute; right: 7vw; top: 50%; transform: translateY(-50%); color: color-mix(in srgb, var(--ink) 5%, transparent); font-size: clamp(20rem, 45vw, 44rem); line-height: .7; font-weight: 700; pointer-events: none; }
+.why-kicker,.why-index { position: relative; z-index: 1; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+.why-kicker { display: flex; align-items: center; gap: 11px; }
+.why-kicker span { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+.why-hero h1 { position: relative; z-index: 1; margin: 30px 0; max-width: 1000px; font-size: clamp(4rem, 10vw, 9rem); font-weight: 600; letter-spacing: -.075em; line-height: .88; }
+.why-hero h1 em,.why-approach h2 em { color: var(--muted); font-style: normal; font-weight: 400; }
+.why-lead { position: relative; z-index: 1; max-width: 590px; margin: 0 0 30px; color: var(--body-text); font-size: clamp(16px, 1.6vw, 20px); line-height: 1.75; }
+.why-index { position: absolute; z-index: 1; left: max(24px, calc((100vw - 1184px) / 2)); right: max(24px, calc((100vw - 1184px) / 2)); bottom: 28px; display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 13px; }
+.why-intro,.why-approach { width: min(calc(100% - var(--gutter)), var(--max-width)); margin: auto; padding: var(--section-y) 0; }
+.why-intro h2,.why-approach h2 { max-width: 900px; margin-bottom: 25px; font-size: clamp(2.6rem, 6vw, 5.8rem); letter-spacing: -.065em; line-height: .98; }
+.why-intro p,.why-approach-copy p { max-width: 700px; color: var(--body-text); line-height: 1.85; }
+.why-benefits { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.why-benefit { min-height: 270px; padding: clamp(26px, 5vw, 64px); border-bottom: 1px solid var(--line); }
+.why-benefit:nth-child(odd) { border-right: 1px solid var(--line); }
+.why-benefit:nth-last-child(-n+2) { border-bottom: 0; }
+.why-benefit > span { color: var(--muted); font-size: 10px; letter-spacing: .2em; }
+.why-benefit h3 { max-width: 430px; margin: 34px 0 12px; font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.05; letter-spacing: -.045em; }
+.why-benefit p { max-width: 480px; color: var(--body-text); font-size: 14px; line-height: 1.75; }
+.why-approach { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
+.why-approach h2 { font-size: clamp(3rem, 6.5vw, 6rem); }
+.why-approach-copy { padding-top: 42px; }
+.why-approach-copy p + p { margin-top: 20px; }
+.text-link { display: inline-flex; gap: 16px; margin-top: 28px; padding-bottom: 7px; border-bottom: 1px solid var(--ink); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.why-cta { padding: clamp(80px, 12vw, 150px) 24px; background: var(--dark); color: #fff; text-align: center; }
+.why-cta .section-label { color: #aaa; }
+.why-cta h2 { margin: 22px 0 40px; font-size: clamp(3.5rem, 9vw, 8rem); line-height: .9; letter-spacing: -.075em; }
+.why-cta .button { display: inline-flex; }
+.why-page + .footer .footer-bottom a { color: inherit; }
+[aria-current="page"] { opacity: .62; }
+@media (max-width: 700px) {
+  .why-page { padding-top: 70px; }
+  .why-hero { min-height: 650px; padding: 110px 24px 90px; }
+  .why-hero::after { right: -15vw; font-size: 88vw; opacity: .7; }
+  .why-hero h1 { font-size: clamp(3.5rem, 17vw, 6rem); }
+  .why-intro,.why-approach { width: calc(100% - 36px); padding: 90px 0; }
+  .why-benefits { grid-template-columns: 1fr; }
+  .why-benefit,.why-benefit:nth-child(odd) { min-height: auto; padding: 32px 24px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .why-benefit:last-child { border-bottom: 0; }
+  .why-benefit h3 { margin-top: 22px; }
+  .why-approach { grid-template-columns: 1fr; gap: 10px; }
+  .why-approach-copy { padding-top: 0; }
+}
