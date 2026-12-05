@@ -21,7 +21,7 @@
      INTRO (banner, counter, split exit)
 ========================= -->
 
-<div class="intro" id="intro" aria-hidden="true">
+<div class="intro" id="intro">
     <div class="intro-half intro-top"></div>
     <div class="intro-half intro-bottom"></div>
 
@@ -33,6 +33,9 @@
             <div class="intro-count">000</div>
         </div>
     </div>
+</div>
+
+<button class="intro-skip" type="button">Skip intro <span aria-hidden="true">↗</span></button>
 </div>
 
 <div class="cursor-ring" aria-hidden="true"></div>
@@ -607,8 +610,8 @@ document.addEventListener("DOMContentLoaded", () => {
         countRaf = requestAnimationFrame(tick);
 
         introTimers.push(setTimeout(() => intro.classList.add("hold"), 1900));
-        introTimers.push(setTimeout(finishIntro, 6000));
-        introTimers.push(setTimeout(finishIntro, 9000)); // safety net
+        introTimers.push(setTimeout(finishIntro, 3200));
+        introTimers.push(setTimeout(finishIntro, 5000)); // safety net
     };
 
     if (reduceMotion) {
@@ -617,6 +620,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
         runIntro();
         const skip = () => finishIntro();
+        intro.querySelector(".intro-skip").addEventListener("click", skip);
         intro.addEventListener("click", skip);
         document.addEventListener("keydown", skip, { once: true });
     }
