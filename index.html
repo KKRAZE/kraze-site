@@ -3,17 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="assets/kraze-logo.png" type="image/png">
+    <link rel="canonical" href="https://kkraze.github.io/kraze-site/">
 
     <meta name="description" content="KRAZE builds practical digital, automation, social media, delivery, and AI solutions for modern businesses.">
     <meta property="og:title" content="KRAZE | Build Smarter. Work Simpler.">
     <meta property="og:description" content="KRAZE builds practical digital, automation, social media, delivery, and AI solutions for modern businesses.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="assets/kraze-banner.png">
+    <meta property="og:url" content="https://kkraze.github.io/kraze-site/">
+    <meta property="og:site_name" content="KRAZE">
+    <meta property="og:image" content="https://kkraze.github.io/kraze-site/assets/kraze-banner.png">
+    <meta name="twitter:card" content="summary_large_image">
 
     <title>KRAZE | Build Smarter. Work Simpler.</title>
 
+    <script>
+        try { if (localStorage.getItem("kraze-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+    </script>
+
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="decor.css">
+    <noscript><style>.intro { display: none !important; }</style></noscript>
     <style>
         /* Intro: KRAZE wordmark reveal. Works with the existing counter, bar and split exit. */
         .intro { position: fixed; inset: 0; z-index: 1000; }
@@ -51,7 +64,7 @@
      INTRO (banner, counter, split exit)
 ========================= -->
 
-<div class="intro" id="intro">
+<div class="intro" id="intro" aria-hidden="true">
     <div class="intro-half intro-top"></div>
     <div class="intro-half intro-bottom"></div>
 
@@ -59,7 +72,7 @@
         <div class="intro-grid"></div>
         <div class="intro-sweep top" aria-hidden="true"></div>
         <div class="intro-sweep bottom" aria-hidden="true"></div>
-        <h1 class="intro-wordmark" aria-label="KRAZE"><span>K</span><span>R</span><span>A</span><span>Z</span><span>E</span></h1>
+        <p class="intro-wordmark"><span>K</span><span>R</span><span>A</span><span>Z</span><span>E</span></p>
         <p class="intro-tagline">Build smarter. Work simpler.</p>
         <div class="intro-meta">
             <div class="intro-bar"><span></span></div>
@@ -82,7 +95,7 @@
     <div class="nav-inner">
 
         <a href="#top" class="logo" aria-label="KRAZE home">
-            <img src="assets/kraze-logo.png" alt="KRAZE">
+            <img src="assets/kraze-logo.png" alt="KRAZE" width="360" height="236">
         </a>
 
         <nav class="nav-links" aria-label="Primary">
@@ -193,7 +206,7 @@
             <div class="art-circle circle-2"></div>
 
             <div class="art-mark">
-                <img src="assets/kraze-logo.png" alt="">
+                <img src="assets/kraze-logo.png" alt="" width="360" height="236">
             </div>
 
             <div class="art-caption">BUILDING WHAT'S NEXT</div>
@@ -296,7 +309,7 @@
 
     <div class="services-grid">
 
-        <a href="social-media.html" class="service-card reveal-up">
+        <a href="#contact" class="service-card reveal-up">
             <div class="glow" aria-hidden="true"></div>
             <svg class="border-draw" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 <rect x="0.5" y="0.5" width="99" height="99" pathLength="100"/>
@@ -315,7 +328,7 @@
             <div class="card-footer">SOCIAL / CONTENT / GROWTH</div>
         </a>
 
-        <a href="automation.html" class="service-card reveal-up">
+        <a href="#contact" class="service-card reveal-up">
             <div class="glow" aria-hidden="true"></div>
             <svg class="border-draw" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 <rect x="0.5" y="0.5" width="99" height="99" pathLength="100"/>
@@ -334,7 +347,7 @@
             <div class="card-footer">WORKFLOW / SYSTEMS / AUTOMATION</div>
         </a>
 
-        <a href="delivery-management.html" class="service-card reveal-up">
+        <a href="#contact" class="service-card reveal-up">
             <div class="glow" aria-hidden="true"></div>
             <svg class="border-draw" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 <rect x="0.5" y="0.5" width="99" height="99" pathLength="100"/>
@@ -353,7 +366,7 @@
             <div class="card-footer">ORDERS / DELIVERY / OPERATIONS</div>
         </a>
 
-        <a href="ai-solutions.html" class="service-card reveal-up">
+        <a href="#contact" class="service-card reveal-up">
             <div class="glow" aria-hidden="true"></div>
             <svg class="border-draw" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 <rect x="0.5" y="0.5" width="99" height="99" pathLength="100"/>
@@ -486,7 +499,7 @@
             </svg>
         </div>
 
-        <img class="about-logo" src="assets/kraze-logo.png" alt="">
+        <img class="about-logo" src="assets/kraze-logo.png" alt="" width="360" height="236" loading="lazy" decoding="async">
 
     </div>
 
@@ -564,7 +577,7 @@
     <div class="footer-inner">
 
         <div class="footer-brand">
-            <img src="assets/kraze-logo.png" alt="KRAZE">
+            <img src="assets/kraze-logo.png" alt="KRAZE" width="360" height="236">
             <p>Build smarter. Work simpler.</p>
         </div>
 
@@ -826,13 +839,17 @@ document.addEventListener("DOMContentLoaded", () => {
             btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
         });
 
+        const hero = document.querySelector(".hero");
         const heroArt = document.querySelector(".hero-art");
-        window.addEventListener("mousemove", (e) => {
-            const x = (e.clientX / window.innerWidth - 0.5) * 2;
-            const y = (e.clientY / window.innerHeight - 0.5) * 2;
-            heroArt.style.transform = `perspective(1000px) rotateY(${x * 3}deg) rotateX(${y * -3}deg)`;
-        }, { passive: true });
-        heroArt.addEventListener("mouseleave", () => { heroArt.style.transform = ""; });
+        if (hero && heroArt) {
+            hero.addEventListener("mousemove", (e) => {
+                const rect = hero.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+                const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+                heroArt.style.transform = `perspective(1000px) rotateY(${x * 3}deg) rotateX(${y * -3}deg)`;
+            }, { passive: true });
+            hero.addEventListener("mouseleave", () => { heroArt.style.transform = ""; });
+        }
 
         document.querySelectorAll(".service-card").forEach((card) => {
             const glow = card.querySelector(".glow");
