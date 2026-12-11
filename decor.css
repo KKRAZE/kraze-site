@@ -69,6 +69,30 @@ html[data-theme="dark"] body::after { color: #fff; opacity: .04; }
 }
 .decor-fade.is-in { opacity: 1; transform: none; }
 
+/* layout and rendering fixes that need to load after style.css */
+.hero { min-height: 100svh; }
+
+.art-grid { inset: -42px; }
+@keyframes gridDrift { to { transform: translate3d(42px, 42px, 0); } }
+
+.theme-toggle:focus-visible,
+.menu-toggle:focus-visible { outline: 2px solid var(--ink); }
+
+.art-mark img,
+.about-logo { filter: brightness(0) invert(1); }
+
+/* Keep the float animation off transform, so the art mark stays centred. */
+@keyframes logoFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -8px; }
+}
+
+.why-page { padding-top: 82px; }
+.why-hero { min-height: min(820px, calc(100svh - 82px)); }
+@media (max-width: 700px) {
+    .why-page { padding-top: 70px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .decor-rule, .decor-fade, .button::before, .nav-cta::before { transition: none !important; }
     .decor-fade { opacity: 1; transform: none; }
