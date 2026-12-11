@@ -7,6 +7,8 @@ Static marketing site for KRAZE: practical digital, automation, social media, de
 - `index.html`: homepage (intro, hero, stats, services, process, about, contact)
 - `why-you-need-us.html`: why-you-need-us page
 
+Service cards on the homepage link to the contact section until separate service pages exist.
+
 ## Files
 
 - `style.css`: main styles, light and dark theme tokens

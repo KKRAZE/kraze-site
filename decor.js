@@ -29,7 +29,8 @@
 
     // soft fade for plain paragraphs in sections
     document.querySelectorAll("section p").forEach(function (el) {
-        if (!el.classList.contains("split-text")) el.classList.add("decor-fade");
+        if (el.classList.contains("split-text") || el.classList.contains("intro-fade") || el.classList.contains("reveal-up")) return;
+        el.classList.add("decor-fade");
     });
 
     var io = new IntersectionObserver(function (entries) {
