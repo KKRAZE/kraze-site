@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/kraze-mark.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://kkraze.github.io/kraze-site/work.html">
+  <meta name="description" content="Posters, flyers and business cards made by KRAZE. Filter the work by best selling, most popular or other print pieces.">
+  <meta property="og:title" content="Work | KRAZE">
+  <meta property="og:description" content="Posters, flyers and business cards made by KRAZE. Filter the collection and see what people pick most.">
+  <meta property="og:url" content="https://kkraze.github.io/kraze-site/work.html">
+  <meta property="og:image" content="https://kkraze.github.io/kraze-site/assets/kraze-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Work | KRAZE</title>
+  <script>
+    try { if (localStorage.getItem("kraze-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="decor.css">
+  <link rel="stylesheet" href="work.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="navbar scrolled">
+    <div class="nav-inner">
+      <a href="index.html#top" class="logo" aria-label="KRAZE home"><span class="logo-mark" aria-hidden="true"></span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#services">Services</a><a href="#main" aria-current="page">Work</a><a href="index.html#process">How It Works</a><a href="index.html#about">About</a><a href="why-you-need-us.html">Why You Need Us</a><a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-right">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span></button>
+        <a href="mailto:hello@kraze.co?subject=Let%E2%80%99s%20talk" class="nav-cta">Tell Us What You Need <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+      <a href="index.html#services">Services</a><a href="#main" aria-current="page">Work</a><a href="index.html#process">How It Works</a><a href="index.html#about">About</a><a href="why-you-need-us.html">Why You Need Us</a><a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" class="work-page">
+    <section class="work-hero">
+      <div class="work-kicker"><span></span> POSTERS · FLYERS · BUSINESS CARDS</div>
+      <h1>Print work that<br><em>earns a look.</em></h1>
+      <p class="work-lead">A small collection of print pieces. Filter by how a piece performs, from the ones that sell best to the ones people share most.</p>
+      <div class="work-index">KRAZE / WORK <span id="work-count">00 PIECES</span></div>
+    </section>
+
+    <section class="work-gallery" aria-labelledby="work-gallery-title">
+      <div class="work-gallery-head">
+        <div>
+          <div class="section-label">THE COLLECTION</div>
+          <h2 id="work-gallery-title">Browse the work.</h2>
+        </div>
+        <p>Pick a group to narrow the list. The best selling piece always sits first, in its own dark frame.</p>
+      </div>
+
+      <div class="work-filters" role="group" aria-label="Filter work">
+        <button class="work-filter is-active" type="button" data-filter="all" aria-pressed="true">All <span>0</span></button>
+        <button class="work-filter" type="button" data-filter="best" aria-pressed="false">Best selling <span>0</span></button>
+        <button class="work-filter" type="button" data-filter="popular" aria-pressed="false">Most popular <span>0</span></button>
+        <button class="work-filter" type="button" data-filter="other" aria-pressed="false">Other work <span>0</span></button>
+      </div>
+
+      <div class="work-grid" id="work-grid"></div>
+      <p class="work-empty" id="work-empty" hidden>No pieces in this group yet. Check back soon.</p>
+      <p class="work-note" id="work-note">Sample pieces, kept here so the layout has shape. Your uploads replace them.</p>
+    </section>
+
+    <section class="work-cta">
+      <div class="section-label">WANT SOMETHING PRINTED</div>
+      <h2>Let’s make<br>yours next.</h2>
+      <a href="mailto:hello@kraze.co?subject=I%20want%20print%20work" class="button button-white">Start a piece <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><a href="index.html#top" aria-label="KRAZE home"><span class="logo-mark" aria-hidden="true"></span></a><p>Build smarter. Work simpler.</p></div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html#services">Services</a><a href="work.html">Work</a><a href="index.html#process">How It Works</a><a href="index.html#about">About</a><a href="why-you-need-us.html">Why You Need Us</a><a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="footer-bottom"><span>© 2026 KRAZE</span><span><a href="admin.html">Admin</a></span></div>
+    </div>
+  </footer>
+
+  <script src="work-data.js"></script>
+  <script>
+    (function () {
+      var store = window.KrazeWork;
+      var grid = document.getElementById("work-grid");
+      var empty = document.getElementById("work-empty");
+      var note = document.getElementById("work-note");
+      var count = document.getElementById("work-count");
+      var buttons = Array.prototype.slice.call(document.querySelectorAll(".work-filter"));
+      var rank = { best: 0, popular: 1, other: 2 };
+      var active = "all";
+
+      function esc(value) {
+        return String(value).replace(/[&<>"']/g, function (chr) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[chr];
+        });
+      }
+
+      function mail(to) {
+        return "mailto:hello@kraze.co?subject=" + encodeURIComponent("About the piece: " + to);
+      }
+
+      function frame(item) {
+        if (item.src) {
+          return '<img src="' + esc(item.src) + '" alt="Preview of ' + esc(item.title) + '" loading="lazy">';
+        }
+        var index = store.samples.indexOf(item);
+        return "<b>0" + (index >= 0 ? index + 1 : 1) + "</b><i>KRAZE / PRINT</i>";
+      }
+
+      function card(item) {
+        var isTop = item.group === "best";
+        var sampleClass = item.src ? "" : "is-sample sample-" + ((store.samples.indexOf(item) >= 0 ? store.samples.indexOf(item) : 0) + 1);
+        var badge = item.group === "best"
+          ? '<span class="work-badge">Best selling</span>'
+          : item.group === "popular"
+            ? '<span class="work-badge is-quiet">Most popular</span>'
+            : "";
+        return '<article class="work-card' + (isTop ? " is-top" : "") + '">' +
+          '<a class="work-card-media" href="' + mail(item.title) + '" aria-label="Ask about ' + esc(item.title) + '">' +
+            badge +
+            '<span class="work-kind">' + esc(item.kind || "Print") + "</span>" +
+            '<span class="work-frame ' + sampleClass + '">' + frame(item) + "</span>" +
+          "</a>" +
+          '<div class="work-card-body">' +
+            "<h3>" + esc(item.title) + "</h3>" +
+            '<p class="work-card-note">' + esc(item.kind || "Print") + " · " + esc(item.year || "") + "</p>" +
+            '<a class="work-card-link" href="' + mail(item.title) + '">Ask about this <span aria-hidden="true">↗</span></a>' +
+          "</div>" +
+        "</article>";
+      }
+
+      function render() {
+        var items = store.all().slice().sort(function (a, b) {
+          return (rank[a.group] || 0) - (rank[b.group] || 0);
+        });
+        var shown = items.filter(function (item) { return active === "all" || item.group === active; });
+
+        grid.innerHTML = shown.map(card).join("");
+        empty.hidden = shown.length !== 0;
+        count.textContent = (items.length < 10 ? "0" : "") + items.length + " PIECES";
+        note.hidden = store.read().length > 0;
+
+        buttons.forEach(function (button) {
+          var key = button.getAttribute("data-filter");
+          var total = key === "all" ? items.length : items.filter(function (item) { return item.group === key; }).length;
+          button.querySelector("span").textContent = total;
+          var on = key === active;
+          button.classList.toggle("is-active", on);
+          button.setAttribute("aria-pressed", String(on));
+        });
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          active = button.getAttribute("data-filter");
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+  <script>
+    const root = document.documentElement;
+    const nav = document.querySelector(".navbar");
+    const menuButton = document.querySelector(".menu-toggle");
+    const themeButton = document.querySelector(".theme-toggle");
+    const closeMenu = () => { nav.classList.remove("menu-open"); menuButton.setAttribute("aria-expanded", "false"); menuButton.setAttribute("aria-label", "Open menu"); };
+    menuButton.addEventListener("click", () => {
+      const open = menuButton.getAttribute("aria-expanded") !== "true";
+      nav.classList.toggle("menu-open", open);
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+    document.querySelectorAll("#mobile-menu a").forEach(link => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
+    let dark = false;
+    try { dark = localStorage.getItem("kraze-theme") === "dark"; } catch {}
+    const applyTheme = value => {
+      dark = value;
+      root.dataset.theme = dark ? "dark" : "light";
+      themeButton.setAttribute("aria-pressed", String(dark));
+      themeButton.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    };
+    applyTheme(dark);
+    themeButton.addEventListener("click", () => {
+      applyTheme(!dark);
+      try { localStorage.setItem("kraze-theme", dark ? "dark" : "light"); } catch {}
+    });
+  </script>
+  <script src="decor.js" defer></script>
+</body>
+</html>

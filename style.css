@@ -1395,6 +1395,9 @@ body.custom-cursor .cursor-ring.hover {
 .cta-content {
     position: relative;
     z-index: 2;
+    width: min(calc(100% - var(--gutter)), var(--max-width));
+    padding: 110px 0;
+    text-align: left;
 }
 
 .cta-content .section-label {
@@ -1403,9 +1406,147 @@ body.custom-cursor .cursor-ring.hover {
 
 .cta-content h2 {
     margin-bottom: 45px;
-    font-size: clamp(4rem, 9vw, 9rem);
+    font-size: clamp(3.4rem, 7vw, 7rem);
     line-height: 0.85;
     letter-spacing: -0.08em;
+}
+
+
+/* ---------- CONTACT: four ways to reach us ---------- */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    text-align: left;
+}
+
+.contact-card {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 28px;
+    background-color: var(--dark);
+    color: #fff;
+    transition: background-color 0.3s ease;
+}
+
+.contact-card:hover {
+    background-color: color-mix(in srgb, var(--dark) 91%, var(--brand));
+}
+
+.contact-card:focus-visible,
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* One brand hue per channel, used as a soft tint behind the icon. */
+
+.contact-card--email { --brand: #ff8163; }
+.contact-card--phone { --brand: #57d7a4; }
+.contact-card--discord { --brand: #9098ff; }
+.contact-card--brief { --brand: #e9c073; }
+
+:root[data-theme="dark"] .contact-card--email { --brand: #ff9377; }
+:root[data-theme="dark"] .contact-card--phone { --brand: #6ee0b2; }
+:root[data-theme="dark"] .contact-card--discord { --brand: #a3aaff; }
+:root[data-theme="dark"] .contact-card--brief { --brand: #f0cd8b; }
+
+.contact-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: radial-gradient(120% 120% at 18% -10%,
+        color-mix(in srgb, var(--brand) 30%, transparent) 0%,
+        color-mix(in srgb, var(--brand) 7%, transparent) 55%,
+        transparent 100%);
+    color: var(--brand);
+    transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.contact-card:hover .contact-icon {
+    border-color: color-mix(in srgb, var(--brand) 45%, transparent);
+    background: radial-gradient(120% 120% at 18% -10%,
+        color-mix(in srgb, var(--brand) 46%, transparent) 0%,
+        color-mix(in srgb, var(--brand) 12%, transparent) 58%,
+        transparent 100%);
+}
+
+.contact-tag {
+    margin-bottom: 2px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.contact-value {
+    font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+}
+
+.contact-note {
+    margin-top: 4px;
+    max-width: 32ch;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.contact-form {
+    justify-content: flex-start;
+}
+
+.contact-fields {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 9px 0;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    border-radius: 0;
+    transition: border-color 0.3s ease;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-bottom-color: #fff;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 58px;
+}
+
+.contact-form .button {
+    align-self: flex-start;
+    min-height: 44px;
+    margin-top: auto;
 }
 
 
@@ -1698,6 +1839,19 @@ body.custom-cursor .cursor-ring.hover {
 
     .cta-section {
         min-height: 600px;
+    }
+
+    .cta-content {
+        padding: 80px 0;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-card {
+        min-height: 0;
+        padding: 22px;
     }
 
     .cta-content h2 {

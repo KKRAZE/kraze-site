@@ -84,6 +84,11 @@ html[data-theme="dark"] body::after { color: #fff; opacity: .04; }
     50% { translate: 0 -8px; }
 }
 
+/* six nav links need a little less room before the mobile menu takes over */
+@media (max-width: 1180px) and (min-width: 1001px) {
+    .nav-links { gap: 20px; font-size: 10px; }
+}
+
 .why-page { padding-top: 82px; }
 .why-hero { min-height: min(820px, calc(100svh - 82px)); }
 @media (max-width: 700px) {
