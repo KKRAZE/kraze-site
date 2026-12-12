@@ -78,9 +78,6 @@ html[data-theme="dark"] body::after { color: #fff; opacity: .04; }
 .theme-toggle:focus-visible,
 .menu-toggle:focus-visible { outline: 2px solid var(--ink); }
 
-.art-mark img,
-.about-logo { filter: brightness(0) invert(1); }
-
 /* Keep the float animation off transform, so the art mark stays centred. */
 @keyframes logoFloat {
     0%, 100% { translate: 0 0; }

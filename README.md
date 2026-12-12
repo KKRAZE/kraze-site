@@ -13,8 +13,8 @@ Service cards on the homepage link to the contact section until separate service
 
 - `style.css`: main styles, light and dark theme tokens
 - `decor.css` / `decor.js`: decorative layer (grain, scroll progress bar, section rules, button shine). Load after `style.css` on every page.
-- `assets/`: images (`kraze-banner.png`, `kraze-logo.png`, `placeholder.txt`)
-- `kraze-logo.png`: logo copy at repo root
+- `assets/`: images (`kraze-banner.png`, `kraze-mark.svg`, `kraze-logo.png`, `placeholder.txt`)
+- `assets/kraze-mark.svg`: the KRAZE mark. It is drawn with `mask` + `currentColor`, so it takes the text colour of its surroundings (light or dark theme) and needs no filters.
 
 ## Run locally
 

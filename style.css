@@ -385,20 +385,23 @@ body.custom-cursor .cursor-ring.hover {
 }
 
 .logo {
-    width: 150px;
     display: flex;
     align-items: center;
     flex-shrink: 0;
 }
 
-.logo img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
+/* New KRAZE mark. One tiny SVG, coloured by currentColor. */
+.logo-mark {
+    display: block;
+    aspect-ratio: 799 / 844;
+    background-color: currentColor;
+    -webkit-mask: url("assets/kraze-mark.svg") center / contain no-repeat;
+    mask: url("assets/kraze-mark.svg") center / contain no-repeat;
 }
 
-:root[data-theme="dark"] .logo img {
-    filter: brightness(0) invert(1);
+.logo .logo-mark {
+    height: 48px;
+    width: auto;
 }
 
 .nav-links {
@@ -782,10 +785,10 @@ body.custom-cursor .cursor-ring.hover {
     animation: logoFloat 5s ease-in-out infinite;
 }
 
-.art-mark img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+.art-mark .logo-mark {
+    width: 150px;
+    height: auto;
+    color: #fff;
 }
 
 .art-caption {
@@ -1337,9 +1340,9 @@ body.custom-cursor .cursor-ring.hover {
 .about-logo {
     position: relative;
     z-index: 3;
-    width: 110px;
-    height: 110px;
-    object-fit: contain;
+    width: 104px;
+    height: auto;
+    color: #fff;
     animation: logoFloat 6s ease-in-out infinite;
     opacity: 0.9;
 }
@@ -1421,9 +1424,10 @@ body.custom-cursor .cursor-ring.hover {
     padding: 80px 0 30px;
 }
 
-.footer-brand img {
-    width: 150px;
-    filter: brightness(0) invert(1);
+.footer-brand .logo-mark {
+    height: 38px;
+    width: auto;
+    color: #fff;
 }
 
 .footer-brand p {
@@ -1564,8 +1568,8 @@ body.custom-cursor .cursor-ring.hover {
         min-height: 70px;
     }
 
-    .logo {
-        width: 125px;
+    .logo .logo-mark {
+        height: 38px;
     }
 
     .hero {
@@ -1685,8 +1689,7 @@ body.custom-cursor .cursor-ring.hover {
     }
 
     .about-logo {
-        width: 80px;
-        height: 80px;
+        width: 78px;
     }
 
     .about-content h2 {
